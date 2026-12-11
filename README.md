@@ -17,3 +17,13 @@ Then run:
 agentop          # live dashboard
 agentop --demo   # preview with sample data
 ```
+
+## obstime
+
+Pauses Siri / Apple Intelligence while OBS Studio runs on macOS, and resumes it when OBS quits.
+See [ktamas77/obstime](https://github.com/ktamas77/obstime).
+
+```sh
+brew install ktamas77/tap/obstime
+brew services start obstime   # run now and at login
+```

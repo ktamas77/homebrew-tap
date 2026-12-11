@@ -1,8 +1,8 @@
 class Obstime < Formula
   desc "Pause Siri / Apple Intelligence while OBS Studio runs on macOS"
   homepage "https://github.com/ktamas77/obstime"
-  url "https://github.com/ktamas77/obstime/releases/download/v0.1.1/obstime-v0.1.1-macos-universal.tar.gz"
-  sha256 "a0bb9dcec6a95d674f0162d05ce204bee6aba9ec182f08e1ba014d297749b91a"
+  url "https://github.com/ktamas77/obstime/releases/download/v0.1.2/obstime-v0.1.2-macos-universal.tar.gz"
+  sha256 "be7704c51b6f62e766259d50c1c573e7bdcc6707e2856df6bcd86b928f0f8e09"
   license "MIT"
 
   depends_on :macos

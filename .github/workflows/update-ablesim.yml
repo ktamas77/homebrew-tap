@@ -23,6 +23,8 @@ jobs:
         run: |
           set -euo pipefail
           latest=$(gh release view -R ktamas77/ablesim --json tagName -q .tagName)
+          # the tag becomes part of a sed script and of a URL: take a plain version and nothing else
+          [[ "$latest" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "unexpected tag: ${latest}"; exit 1; }
           if grep -q "/tags/${latest}\.tar\.gz" Formula/ablesim.rb; then
             echo "Formula already up to date (${latest})."
             exit 0

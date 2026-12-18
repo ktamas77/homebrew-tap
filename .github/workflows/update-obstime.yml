@@ -23,12 +23,15 @@ jobs:
         run: |
           set -euo pipefail
           latest=$(gh release view -R ktamas77/obstime --json tagName -q .tagName)
+          # the tag becomes part of a sed script and of a URL: take a plain version and nothing else
+          [[ "$latest" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "unexpected tag: ${latest}"; exit 1; }
           if grep -q "/download/${latest}/" Formula/obstime.rb; then
             echo "Formula already up to date (${latest})."
             exit 0
           fi
           sha=$(gh release download "${latest}" -R ktamas77/obstime -p '*.sha256' -O - | awk '{print $1}')
-          [ ${#sha} -eq 64 ] || { echo "bad sha256: ${sha}"; exit 1; }
+          # this one is read from a file of the release, and goes into a sed script too
+          [[ "$sha" =~ ^[0-9a-f]{64}$ ]] || { echo "bad sha256: ${sha}"; exit 1; }
           sed -i -E "s#/download/v[^/]+/obstime-v[^-]+-#/download/${latest}/obstime-${latest}-#" Formula/obstime.rb
           sed -i -E "s#^  sha256 \".*\"#  sha256 \"${sha}\"#" Formula/obstime.rb
           git config user.name "github-actions[bot]"

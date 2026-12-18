@@ -2,6 +2,19 @@
 
 Homebrew formulae for [@ktamas77](https://github.com/ktamas77)'s tools.
 
+## abledump
+
+A flight recorder for Ableton Live: a remote script that logs what happens in a set (clip
+launches, notes, parameters) as JSON lines. See
+[ktamas77/abledump](https://github.com/ktamas77/abledump).
+
+```sh
+brew install ktamas77/tap/abledump
+abledump-link    # link the script into Live's User Library
+```
+
+Then restart Live and choose **abledump** as a Control Surface in Settings > Link, Tempo & MIDI.
+
 ## agentop
 
 `top`, but for your running coding agents — Claude Code, Codex, Grok, Gemini, and

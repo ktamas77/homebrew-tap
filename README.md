@@ -40,3 +40,14 @@ See [ktamas77/obstime](https://github.com/ktamas77/obstime).
 brew install ktamas77/tap/obstime
 brew services start obstime   # run now and at login
 ```
+
+## ablesim
+
+A 3D Ableton Push in the browser that plays along with your Live Set, live from abledump or
+replayed from its log. Transparent, for OBS. See [ktamas77/ablesim](https://github.com/ktamas77/ablesim).
+
+```sh
+brew install ktamas77/tap/ablesim
+ablesim                        # then open http://127.0.0.1:9101/
+brew services start ablesim    # or: run it now and at login
+```

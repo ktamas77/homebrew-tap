@@ -1,0 +1,42 @@
+name: Update ablesim formula
+
+# Keeps Formula/ablesim.rb in sync with the latest ktamas77/ablesim GitHub release.
+# Runs on a schedule and can be triggered manually. Pushes to this same repo,
+# so it only needs the default GITHUB_TOKEN (no cross-repo PAT).
+
+on:
+  schedule:
+    - cron: "15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bump formula to the latest GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          latest=$(gh release view -R ktamas77/ablesim --json tagName -q .tagName)
+          # the tag becomes part of a sed script and of a URL: take a plain version and nothing else
+          [[ "$latest" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "unexpected tag: ${latest}"; exit 1; }
+          if grep -q "/tags/${latest}\.tar\.gz" Formula/ablesim.rb; then
+            echo "Formula already up to date (${latest})."
+            exit 0
+          fi
+          # the formula installs the source of the tag: there is nothing to build
+          url="https://github.com/ktamas77/ablesim/archive/refs/tags/${latest}.tar.gz"
+          sha=$(curl -fsSL "$url" | sha256sum | awk '{print $1}')
+          [ ${#sha} -eq 64 ] || { echo "bad sha256: ${sha}"; exit 1; }
+          sed -i -E "s#/tags/v[^/\"]+\.tar\.gz#/tags/${latest}.tar.gz#" Formula/ablesim.rb
+          sed -i -E "s#^  sha256 \".*\"#  sha256 \"${sha}\"#" Formula/ablesim.rb
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Formula/ablesim.rb
+          git commit -m "ablesim ${latest}"
+          git push

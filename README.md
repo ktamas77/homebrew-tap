@@ -15,6 +15,17 @@ abledump-link    # link the script into Live's User Library
 
 Then restart Live and choose **abledump** as a Control Surface in Settings > Link, Tempo & MIDI.
 
+## ablebuild
+
+Rebuilds a Live performance in Arrangement View from an abledump log and the set you saved after
+it: every clip where it played, every moved control as automation. See
+[ktamas77/ablebuild](https://github.com/ktamas77/ablebuild).
+
+```sh
+brew install ktamas77/tap/ablebuild
+ablebuild ~/abledump/LOG.jsonl SET.als    # writes "<set name> (rebuilt).als" next to the set
+```
+
 ## agentop
 
 `top`, but for your running coding agents — Claude Code, Codex, Grok, Gemini, and

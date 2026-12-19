@@ -29,7 +29,7 @@ jobs:
             echo "Formula already up to date (${latest})."
             exit 0
           fi
-          # the formula installs the source of the tag: there is nothing to build
+          # the formula builds from the source of the tag, so the URL and its checksum are all that change
           url="https://github.com/ktamas77/abledump/archive/refs/tags/${latest}.tar.gz"
           sha=$(curl -fsSL "$url" | sha256sum | awk '{print $1}')
           [ ${#sha} -eq 64 ] || { echo "bad sha256: ${sha}"; exit 1; }

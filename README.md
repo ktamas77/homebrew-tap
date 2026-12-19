@@ -5,8 +5,8 @@ Homebrew formulae for [@ktamas77](https://github.com/ktamas77)'s tools.
 ## abledump
 
 A flight recorder for Ableton Live: a remote script that logs what happens in a set (clip
-launches, notes, parameters) as JSON lines. See
-[ktamas77/abledump](https://github.com/ktamas77/abledump).
+launches, notes, parameters) as JSON lines, and what you play on a Push or any other controller,
+recorded or not. See [ktamas77/abledump](https://github.com/ktamas77/abledump).
 
 ```sh
 brew install ktamas77/tap/abledump

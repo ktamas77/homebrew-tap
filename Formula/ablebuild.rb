@@ -1,8 +1,8 @@
 class Ablebuild < Formula
   desc "Rebuilds an Ableton Live performance in Arrangement View from an abledump log"
   homepage "https://github.com/ktamas77/ablebuild"
-  url "https://github.com/ktamas77/ablebuild/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "1f7dfec521e7c4464356e9e8751c696129cdf1be2dff828932d09283d9b81a73"
+  url "https://github.com/ktamas77/ablebuild/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "948f7f1beefa5f117f35a5d04fe8d3022282c41669d620752662494ed43f0680"
   license "MIT"
 
   uses_from_macos "python"

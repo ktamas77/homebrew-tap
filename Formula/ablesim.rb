@@ -1,8 +1,8 @@
 class Ablesim < Formula
   desc "3D Ableton Push in the browser that plays along with a Live Set, for OBS"
   homepage "https://github.com/ktamas77/ablesim"
-  url "https://github.com/ktamas77/ablesim/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "cf094836d8b214183e62ed7d76afe6749d7cbcaa4b31b1c94adb9a73ba3b7a84"
+  url "https://github.com/ktamas77/ablesim/archive/refs/tags/v0.4.0.tar.gz"
+  sha256 "041006e8c502e32af55f0fb1a317cae00719e1c3f3c38395bd6f5828ad51174d"
   license "MIT"
 
   depends_on "node"

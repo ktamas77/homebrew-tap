@@ -8,7 +8,11 @@ class Abledump < Formula
   depends_on :macos
 
   def install
-    # A remote script is a folder of Python that Live loads itself: there is nothing to build.
+    # A remote script is a folder of Python that Live loads itself. The one thing to build is
+    # the helper that reads MIDI ports, which abledump has from 0.6.0 on.
+    if File.exist?("abledump/midi.swift")
+      system "swiftc", "-O", "abledump/midi.swift", "-o", "abledump/midi-helper"
+    end
     pkgshare.install "abledump", "install.sh"
     # Through opt, so the link in Live's User Library still points at the script after an upgrade.
     (bin/"abledump-link").write <<~SH

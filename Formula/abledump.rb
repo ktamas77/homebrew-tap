@@ -1,8 +1,8 @@
 class Abledump < Formula
   desc "Flight recorder for Ableton Live: logs what happens in a set as JSON lines"
   homepage "https://github.com/ktamas77/abledump"
-  url "https://github.com/ktamas77/abledump/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "4ab9871e0f18f4c6d1a172a5429e23f88c17bcc47d4398a1effd88e45ea730f2"
+  url "https://github.com/ktamas77/abledump/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "7a09eeb7311326fc2320b80b64be1d3881c001f325f4f9aa04bae440e3ba5925"
   license "MIT"
 
   depends_on :macos
